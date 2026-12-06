@@ -29,7 +29,7 @@ class Solution {
         Arrays.fill(ans,Integer.MAX_VALUE);
         ans[src]=0;
 
-        PriorityQueue<Triplet>pq=new PriorityQueue<>((a,b)->Integer.compare(a.stops,b.stops));
+        Queue<Triplet>pq=new LinkedList<>();
         pq.add(new Triplet(src,0,0));
         while(pq.size()>0){
             Triplet front=pq.remove();
