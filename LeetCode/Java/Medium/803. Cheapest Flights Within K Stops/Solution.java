@@ -34,7 +34,6 @@ class Solution {
         while(pq.size()>0){
             Triplet front=pq.remove();
             int node=front.src,price=front.cost,stops=front.stops;
-            if(node==dst) return ans[node];
             if(stops==k+1) continue;
             for(Pair p:al.get(node)){
                 int tprice=price+p.price;
