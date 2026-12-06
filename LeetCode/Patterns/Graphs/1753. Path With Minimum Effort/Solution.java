@@ -26,6 +26,7 @@ class Solution {
             int row=front.row;
             int col=front.col;
             int dis=front.dis;
+            if(row==m-1 && col==n-1) break;
             if(row>0){
                 int e=Math.abs(heights[row-1][col]-heights[row][col]);
                 e=Math.max(e,dis);
