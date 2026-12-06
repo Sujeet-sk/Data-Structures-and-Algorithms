@@ -29,12 +29,12 @@ class Solution {
         Arrays.fill(ans,Integer.MAX_VALUE);
         ans[src]=0;
 
-        PriorityQueue<Triplet>pq=new PriorityQueue<>((a,b)->Integer.compare(a.cost,b.cost));
+        PriorityQueue<Triplet>pq=new PriorityQueue<>((a,b)->Integer.compare(a.,b.cost));
         pq.add(new Triplet(src,0,0));
         while(pq.size()>0){
             Triplet front=pq.remove();
             int node=front.src,price=front.cost,stops=front.stops;
-            if()
+            if(node==dst) return price;
             if(stops==k+1) continue;
             for(Pair p:al.get(node)){
                 int tprice=price+p.price;
