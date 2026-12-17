@@ -8,8 +8,8 @@
 Dynamic Programming, Depth-First Search, Breadth-First Search, Graph Theory, Heap (Priority Queue), Shortest Path
 
 ### 🚀 Performance
-- **Runtime:** 6 ms
-- **Memory:** 46.2 MB
+- **Runtime:** N/A
+- **Memory:** N/A
 
 ---
 
