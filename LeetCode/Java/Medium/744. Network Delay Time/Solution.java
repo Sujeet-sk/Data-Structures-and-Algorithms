@@ -15,7 +15,7 @@ class Solution {
 
         int minT=0;
         for(int i=0;i<dis.length;i++){
-            if(dist[i]==Intdger.MAX_VALUE) return -1;
+            if(dis[i]==Intdger.MAX_VALUE) return -1;
             minT=Math.max(dis[i],minT);
         }
 
