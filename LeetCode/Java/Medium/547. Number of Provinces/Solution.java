@@ -1,6 +1,5 @@
 class Solution {
     static int[] parent;
-    static int[] size;
     public int find(int a){
         if(parent[a]==a) return a;
         return find(parent[a]);
@@ -8,21 +7,11 @@ class Solution {
     public void union(int a,int b){
         int leaderA=find(a);
         int leaderB=find(b);
-        if(leaderA!=leaderB){
-            if(size[leaderA]>size[leaderB]){
-                parent[leaderB]=leaderA;
-                size[leaderA]+=size[leaderB];
-            }
-            else{
-                parent[leaderA]=leaderB;
-                size[leaderB]+=size[leaderA];
-            }
-        }
+        if(leaderA!=leaderB) parent[leaderB]=leaderA;
     }
     public int findCircleNum(int[][] isConnected) {
         int n=isConnected.length;
         parent=new int[n+1];
-        size=new int[n+1];
         for(int i=1;i<=n;i++) parent[i]=i;
         for(int i=0;i<n;i++){
             for(int j=0;j<n;j++){
