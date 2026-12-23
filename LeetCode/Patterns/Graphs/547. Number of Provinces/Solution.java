@@ -1,22 +1,27 @@
 class Solution {
-    public void dfs(int i,boolean[] visited,int[][] isConnected){
-        int n=isConnected.length;
-        visited[i]=true;
-        for(int j=0;j<n;j++){
-            if(isConnected[i][j]==1 && !visited[j]){
-                dfs(j,visited,isConnected);
-            }
-        }
+    static int[] parent;
+    public int find(int a){
+        if(parent[a]==a) return a;
+        return find(parent[a]);
+    }
+    public void union(int a,int b){
+        int leaderA=find(a);
+        int leaderB=find(b);
+        if(leaderA!=leaderB) parent[leaderB]=leaderA;
     }
     public int findCircleNum(int[][] isConnected) {
         int n=isConnected.length;
-        boolean[] visited =new boolean[n];
-        int count=0;
+        parent=new int[n+1];
+        for(int i=1;i<=n;i++) parent[i]=i;
         for(int i=0;i<n;i++){
-            if(!visited[i]){
-                dfs(i,visited,isConnected);
-                count++;
+            for(int j=0;j<n;j++){
+                if(i!=j && isConnected[i][j]==1) union(i+1,j+1);        //connection group leaders of i+1 and j+1
             }
+        }
+
+        int count=0;
+        for(int i=1;i<=n;i++){
+            if(parent[i]==i) count++;
         }
         return count;
     }
