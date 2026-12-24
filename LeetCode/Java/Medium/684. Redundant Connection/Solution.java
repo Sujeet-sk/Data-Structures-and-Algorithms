@@ -14,7 +14,7 @@ class Solution {
                 size[leaderA]+=size[leaderB];
             }
             else{
-                parent[a]=leaderB;
+                parent[leaderA]=leaderB;
                 size[leaderB]+=size[leaderA];
             }
         }
