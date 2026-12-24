@@ -10,7 +10,7 @@ class Solution {
         int leaderB=find(b);
         if(leaderA!=leaderB){
             if(size[leaderA]>size[leaderB]){
-                parent[b]=leaderA;
+                parent[leaderB]=leaderA;
                 size[leaderA]+=size[leaderB];
             }
             else{
