@@ -1,34 +1,48 @@
 class Solution {
-    static boolean isbipartite;
-    public void bfs(int i,int[] visited,int[][] graph){
-        visited[i]=0;
-        Queue<Integer>q=new LinkedList<>();
-        q.add(i);
-        while(!q.isEmpty()){
-            int front=q.remove();
-            int color=visited[front];
-            for(int ele:graph[front]){
-                if(visited[ele]==visited[front]){
-                    isbipartite=false;
-                    return;
-                }
-                if(visited[ele]==-1){
-                    visited[ele]=1-color;
-                    q.add(ele);
-                }
+    static int[] parent;
+    static int[] size;
+    static boolean[] parity;
+    public int leader(int a){
+        if(parent[a]==a) return a;
+        return parent[a]=leader(parent[a]);
+    }
+    public void union(int a, int b){
+        int leaderA=leader(a);
+        int leaderB=leader(b);
+        if(leaderA!=leaderB){
+            if(size[leaderA]>size[leaderB]){
+                parent[leaderB]=leaderA;
+                size[leaderA]+=size[leaderB];
+                parity[b]=!parity[a];
+            }
+            else{
+                parent[leaderA]=leaderB;
+                size[leaderB]+=size[leaderA];
+                parity[a]=!parity[b];
             }
         }
     }
-
     public boolean isBipartite(int[][] graph) {
-        isbipartite=true;
         int n=graph.length;
-        int[] visited=new int[n];
-        Arrays.fill(visited,-1);
+        parent=new int[n];
+        size=new int[n];
+        parity=new boolean[n];
         for(int i=0;i<n;i++){
-            if(visited[i]==-1) bfs(i,visited,graph);
-            if(!isbipartite) return isbipartite;
+            parent[i]=i;
+            size[i]=1;
+            parity[i]=false;
         }
-        return isbipartite;
+        for(int i=0;i<n;i++){
+            for(int j=0;j<graph[i].length;j++){
+                int u=i,v=graph[i][j];
+                if(v>u){
+                    if(leader(i)==leader(v)){        //cycle detected
+                        if(parity[i]==parity[v]) return false;
+                    }
+                    else union(u,v);
+                }
+            }
+        }
+        return true;
     }
 }
