@@ -8,7 +8,7 @@
 Array, Union-Find, Graph Theory, Minimum Spanning Tree, Prim's Algorithm, Kruskal's Algorithm, Borůvka's Algorithm
 
 ### 🚀 Performance
-- **Runtime:** 561 ms
+- **Runtime:** 543 ms
 - **Memory:** 76.1 MB
 
 ---
