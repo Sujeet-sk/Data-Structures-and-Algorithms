@@ -9,7 +9,7 @@ Depth-First Search, Breadth-First Search, Union-Find, Graph Theory, Graph Colori
 
 ### 🚀 Performance
 - **Runtime:** 2 ms
-- **Memory:** 46.7 MB
+- **Memory:** 46.9 MB
 
 ---
 

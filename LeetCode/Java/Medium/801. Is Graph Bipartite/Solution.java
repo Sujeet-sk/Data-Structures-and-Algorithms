@@ -34,7 +34,7 @@ class Solution {
         }
         for(int i=0;i<n;i++){
             for(int j=0;j<graph[i].length;j++){
-                int u=i,v=graph[i][j];
+                int u=i,v=graph[i][j];             //considering only 0->1, not 1->0
                 if(v>u){
                     if(leader(i)==leader(v)){        //cycle detected
                         if(parity[i]==parity[v]) return false;
