@@ -4,7 +4,7 @@ class Solution {
         int max_count=0;
         int count=0;
         while(j<nums.length){
-            if(nums[i]==nums[j]) count++;
+            if(nums[i]==1 && nums[j]==1) count++;
             else{
                 max_count=Math.max(max_count,count);
                 count=0;
